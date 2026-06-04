@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCT_WD_1 - Basic Landing Page</title>
+    <style>
+        /* --- Basic Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- Navigation Menu --- */
+        nav {
+            position: fixed; /* Requirement: Fixed position */
+            top: 0;
+            width: 100%;
+            background-color: #333; /* Dark gray starting color */
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease; /* Smooth color change */
+        }
+
+        /* Requirement: Change color when scrolled */
+        nav.scrolled {
+            background-color: #0056b3; /* Changes to blue when scrolling */
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 5px 10px;
+            transition: background-color 0.3s;
+        }
+
+        /* Requirement: Hover over menu item */
+        .nav-links li a:hover {
+            background-color: white;
+            color: #333;
+            border-radius: 5px;
+        }
+
+        /* --- Page Content (to make the page scrollable) --- */
+        section {
+            height: 100vh; /* Makes each section take up the full screen height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        #home {
+            background-color: #f4f4f4;
+            padding-top: 60px; /* Pushes content down so it's not hidden behind the fixed nav */
+        }
+
+        #about {
+            background-color: #e2e2e2;
+        }
+
+        #contact {
+            background-color: #d1d1d1;
+        }
+
+        /* --- Responsive Design (For Mobile Phones) --- */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links li {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="myNav">
+        <div class="logo">MyBrand</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Content Sections -->
+    <section id="home">
+        <div>
+            <h1>Welcome to the Landing Page</h1>
+            <p>Scroll down to see the navigation bar change color.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h1>About Us Section</h1>
+    </section>
+
+    <section id="contact">
+        <h1>Contact Us Section</h1>
+    </section>
+
+    <!-- JavaScript for the Scroll Effect -->
+    <script>
+        // Get the navigation element by its ID
+        const navBar = document.getElementById("myNav");
+
+        // Listen for scrolling
+        window.addEventListener("scroll", function() {
+            // If the page is scrolled down more than 50 pixels
+            if (window.scrollY > 50) {
+                // Add the 'scrolled' class (turns it blue)
+                navBar.classList.add("scrolled");
+            } else {
+                // Remove the class when at the top (turns back to dark gray)
+                navBar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>
